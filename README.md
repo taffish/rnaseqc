@@ -1,32 +1,33 @@
-# rnaseqc
+# RNA-SeQC
 
-TAFFISH wrapper for RNA-SeQC 2, a command-line tool for RNA-seq read-count,
-coverage, expression, and quality-control metrics from SAM/BAM/CRAM alignments
-and a collapsed GTF annotation.
+RNA-SeQC calculates gene counts, coverage and quality metrics from RNA-seq alignments and a collapsed GTF annotation.
 
-## Package identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `rnaseqc`
-- command: `taf-rnaseqc`
-- TAFFISH version: `2.4.2-r1`
-- kind: `tool`
-- container image: `ghcr.io/taffish/rnaseqc:2.4.2-r1`
-- upstream: RNA-SeQC `v2.4.2`
-- runtime version: `RNASeQC 2.4.2`
-- upstream license: BSD-3-Clause
-- native platform: `linux/amd64`
+**TAFFISH Tool** · `rnaseqc` · `2.4.2-r1` · [Upstream](https://github.com/getzlab/rnaseqc) · [TAFFISH Hub](https://taffish.github.io/en/apps/rnaseqc/2.4.2-r1/)
 
-## What is packaged
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app packages the official upstream `rnaseqc.v2.4.2.linux.gz` release
-binary from `getzlab/rnaseqc`. The binary is an x86-64 statically linked Linux
-executable. The image also includes the upstream README, metrics documentation,
-BSD license, and third-party license notice under `/opt/rnaseqc/share`.
+## Installation
 
-The TAFFISH wrapper embeds `--platform linux/amd64` for Docker and Podman. On
-arm64 hosts, Docker or Podman may run this app through amd64 emulation; that is
-not native arm64 support. Apptainer use depends on the host being able to run an
-amd64 Linux image.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
+
+```sh
+taf update
+taf install rnaseqc 2.4.2-r1
+```
+
+## Quick Start
+
+Use single-end alignments in `sample.bam`, a matching collapsed annotation in `genes.collapsed.gtf` and a new `rnaseqc_out/` path.
+
+```sh
+taf-rnaseqc-v2.4.2-r1 -- -u -s sample genes.collapsed.gtf sample.bam rnaseqc_out
+```
+
+Review `rnaseqc_out/sample.metrics.tsv` and the gene counts in `rnaseqc_out/sample.gene_reads.gct`.
 
 ## Usage
 
@@ -46,7 +47,7 @@ taf-rnaseqc rnaseqc --version
 taf-rnaseqc bash -lc 'rnaseqc --help | head'
 ```
 
-## Common workflows
+### Common workflows
 
 ```sh
 # Single-end or otherwise unpaired RNA-seq library
@@ -65,7 +66,15 @@ taf-rnaseqc -- -s sample --fasta reference.fa genes.collapsed.gtf sample.cram sa
 taf-rnaseqc -- -s sample --bed exons.bed genes.collapsed.gtf sample.bam sample_qc
 ```
 
-## Inputs and outputs
+### TAFFISH help
+
+```sh
+taf-rnaseqc-v2.4.2-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/rnaseqc/2.4.2-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
 
 RNA-SeQC expects a collapsed GTF in which transcripts do not overlap on the same
 strand, and each gene has a single transcript whose transcript id matches the
@@ -82,7 +91,51 @@ The output directory is created by upstream and normally contains files such as:
 - `<sample>.coverage.tsv` when `--coverage` is supplied
 - `<sample>.fragmentSizes.txt` when fragment-size sampling is used
 
-## Notes and boundaries
+## Technical Details
+
+Release: [v2.4.2-r1](https://github.com/taffish/rnaseqc/tree/v2.4.2-r1) · [Package manifest](https://github.com/taffish/rnaseqc/blob/f7cb96bb1203907d503416bb50fee4123575c03b/taffish.toml) · Image: `ghcr.io/taffish/rnaseqc:2.4.2-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for RNA-SeQC 2, a command-line tool for RNA-seq read-count,
+coverage, expression, and quality-control metrics from SAM/BAM/CRAM alignments
+and a collapsed GTF annotation.
+
+</details>
+
+<details>
+<summary>Package identity</summary>
+
+- name: `rnaseqc`
+- command: `taf-rnaseqc`
+- TAFFISH version: `2.4.2-r1`
+- kind: `tool`
+- container image: `ghcr.io/taffish/rnaseqc:2.4.2-r1`
+- upstream: RNA-SeQC `v2.4.2`
+- runtime version: `RNASeQC 2.4.2`
+- upstream license: BSD-3-Clause
+- native platform: `linux/amd64`
+
+</details>
+
+<details>
+<summary>What is packaged</summary>
+
+This app packages the official upstream `rnaseqc.v2.4.2.linux.gz` release
+binary from `getzlab/rnaseqc`. The binary is an x86-64 statically linked Linux
+executable. The image also includes the upstream README, metrics documentation,
+BSD license, and third-party license notice under `/opt/rnaseqc/share`.
+
+The TAFFISH wrapper embeds `--platform linux/amd64` for Docker and Podman. On
+arm64 hosts, Docker or Podman may run this app through amd64 emulation; that is
+not native arm64 support. Apptainer use depends on the host being able to run an
+amd64 Linux image.
+
+</details>
+
+<details>
+<summary>Notes and boundaries</summary>
 
 - This app packages the official RNA-SeQC command-line binary, not the upstream
   Python visualization utilities. The Python companion module is a separate
@@ -98,7 +151,15 @@ The output directory is created by upstream and normally contains files such as:
 - Existing output directories may be overwritten or reused according to upstream
   behavior; choose a fresh output directory for reproducible runs.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: BSD-3-Clause.
+
+### Upstream
 
 - source: <https://github.com/getzlab/rnaseqc>
 - release: <https://github.com/getzlab/rnaseqc/releases/tag/v2.4.2>
@@ -106,3 +167,7 @@ The output directory is created by upstream and normally contains files such as:
 - citation: Graubert et al. 2021, RNA-SeQC 2: efficient RNA-seq quality control and quantification for large cohorts
 - DOI: `10.1093/bioinformatics/btab135`
 - PMID: `33677499`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
