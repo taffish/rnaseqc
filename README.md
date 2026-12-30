@@ -8,6 +8,10 @@ RNA-SeQC calculates gene counts, coverage and quality metrics from RNA-seq align
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+RNA-SeQC 2.4.2 provides `rnaseqc` for read counts, coverage and quality metrics from alignments and a collapsed GTF annotation. Reference files and the companion Python visualization module are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
