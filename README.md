@@ -8,7 +8,7 @@ RNA-SeQC is developed by the [RNA-SeQC project](https://github.com/getzlab/rnase
 
 **TAFFISH Tool** · `rnaseqc` · `2.4.2-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/rnaseqc/2.4.2-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/rnaseqc/2.4.2-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/rnaseqc) and [GHCR](https://github.com/taffish/rnaseqc/pkgs/container/rnaseqc).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
